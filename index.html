@@ -1,145 +1,254 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ใบงานคณิตคิดเลขเร็ว ป.3 รอบ 2</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คณิตคิดเร็ว • ห้องสร้างใบงาน ป.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#15324a;font:17px/1.48 system-ui,Tahoma,sans-serif}header{background:#122f43;color:white}header>div,main{max-width:1250px;margin:auto;padding:18px}h1,h2,p{margin:0 0 10px}h1{font-size:26px;margin:0}h2{font-size:20px}.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.logo{font:bold 23px monospace;letter-spacing:2px;color:#17354a;background:#ffcf72;border-radius:12px;padding:10px}.grid{display:grid;grid-template-columns:345px 1fr;gap:18px;align-items:start}section,.card{background:white;border-radius:18px;padding:18px;border:1px solid #dbe3e8;box-shadow:0 4px 12px #16344508;margin-bottom:14px}button,input,select{font:inherit;color:inherit;min-height:44px;padding:7px 11px;border:1px solid #bacbd6;background:white;border-radius:10px;max-width:100%;min-width:0}button,summary{cursor:pointer;touch-action:manipulation;font-weight:650}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}.primary{background:#08695e;border-color:#08695e;color:white}.gold{background:#ffcf72;border-color:#ffcf72;color:#123145}.full{width:100%}small,.sub{font-size:15px;color:#48647a}label{display:block;margin:6px 0;font-size:16px}label select,label input:not([type=checkbox]){display:block;width:100%;margin-top:3px}input[type=checkbox]{min-height:0;width:19px;height:19px;vertical-align:middle;accent-color:#08695e}.pair,.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.counts{grid-template-columns:repeat(5,1fr)}.counts input{padding:4px;text-align:center}.counts label{text-align:center}details{border-top:1px solid #dbe5ea;padding:10px 0}summary{padding:6px 0}.tag{color:#076254;background:#e0f4ee;border-radius:8px;padding:5px 10px;font-size:15px}.notice{border-radius:10px;background:#fff0cb;padding:10px;margin-bottom:12px}.notice:empty{display:none}.item{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #e3ebee}.expr{font-size:21px;font-weight:550;font-variant-numeric:tabular-nums}.item button{font-size:15px}.num{color:#657d8f}.tools{padding:12px 0}.entry{border-top:1px solid #dbe5ea;padding:13px 0}.entry b{overflow-wrap:anywhere}#printArea{display:none}#archive{max-width:900px;margin:auto}.headnote{color:#b7e6e0;font-size:14px}.side{min-width:0}#sheetTitle{overflow-wrap:anywhere}#pending:not(:empty){margin-top:12px}.expr{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #df8f13}
+@media(max-width:1000px){.grid{grid-template-columns:300px 1fr;gap:10px}main,section{padding:12px}.expr{font-size:18px}.item button{padding:4px 7px}}
+@media(max-width:800px){.grid{display:block}.item{gap:4px}.expr{font-size:17px}.item button{font-size:14px}h1{font-size:22px}}
+@media print{body{background:white;color:black}header,main{display:none!important}#printArea{display:block}.paper{display:flex;page-break-before:always;break-before:page}.paper:first-child{page-break-before:auto;break-before:auto}.half{width:50%;padding:7mm 8mm;height:208mm;display:flex;flex-direction:column}.half+.half{border-left:1px dashed #888}.single .half{width:100%;height:295mm;padding:12mm}.half h2{text-align:center;font-size:14pt;line-height:1.35;overflow-wrap:anywhere;margin:2mm 0}.meta{font-size:10pt;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1mm}.student{font-size:11pt;margin:3mm 0;display:flex;gap:2mm}.student i{flex:1;border-bottom:1px dotted}.student i:first-of-type{flex:3}.questions{display:grid;flex:1;grid-auto-rows:1fr}.q{display:flex;align-items:center;gap:2mm;white-space:nowrap;font-variant-numeric:tabular-nums}.q b{font-weight:400;width:8mm}.q span{flex:1;text-align:center;border-bottom:1px dotted;min-width:23mm}.single .q{gap:4mm}.q span{font-size:.88em}.half small{color:black;font-size:10pt}.q{break-inside:avoid}}
+</style><style id="paperSize"></style></head>
+<body><header><div class="bar between"><div class=bar><span class=logo>+×</span><div><div class=headnote>เครื่องมือครู • คณิตศาสตร์ ป.3</div><h1>คณิตคิดเร็ว</h1></div></div><div class=bar><button class=gold onclick="view(false)">สร้างใบงาน</button><button class=primary onclick="view(true)">คลังใบงาน <span id=total></span></button></div></div></header>
+<main><div role=status id=msg class=notice></div>
+<div id=editor class=grid><div class=side><section><h2>ตั้งค่าโจทย์</h2>
+<form id=config onsubmit="event.preventDefault();build()">
+<label>ระดับความยาก<select id=level onchange="preset()"><option>พื้นฐาน</option><option>ง่าย</option><option>ปานกลาง</option><option selected>ยาก • ป.3 รอบ 2</option><option>กำหนดเอง</option></select></label>
+<div class=pair><label>จำนวนข้อ<select id=count onchange="divide()"><option>10</option><option>15</option><option>20</option><option>30</option></select></label><label>ประเภท<select id=type onchange="divide()"><option>คละเท่ากัน</option><option>บวก</option><option>ลบ</option><option>คูณ</option><option>หาร</option><option>ระคน</option><option>จัดสัดส่วนเอง</option></select></label></div>
+<div id=counts class=counts></div><div class=sub id=sum></div>
+<details id=advanced><summary>กำหนดทักษะรายประเภท</summary><div id=opts></div></details>
+<label>รูปแบบชุด<select id=mode><option>ชุดเดียว</option><option>ชุด A และ B</option><option>ก่อนเรียนและหลังเรียน</option></select></label>
+<small>ชุดคู่ใช้จำนวนข้อและทักษะตรงกัน แต่ตัวเลขต่างกัน</small>
+<button class="primary full" style="margin-top:12px">สร้างชุดใหม่</button>
+</form></section>
+<section><h2>ตั้งค่ากระดาษ</h2>
+<form id=layout onsubmit="return false">
+<label>ขนาด<select id=size><option>A5 สองฝั่งบน A4 แนวนอน</option><option>A4 เต็มหน้า แนวตั้ง</option></select></label>
+<label>หัวข้อใบงาน<input maxlength=64 id=heading value="แบบฝึกหัดคณิตคิดเลขเร็ว ชั้นประถมศึกษาปีที่ 3"></label>
+<div class=pair><label>เวลาต่อชุด (นาที)<input id=mins type=number min=1 max=180 value=10></label><label>สีเฉลย<select id=color><option value="#b32630">แดง</option><option value="#154fba">น้ำเงิน</option><option value="#111111">ดำ</option></select></label></div>
+<div class=pair><label><input type=checkbox id=titleOn checked> หัวข้อ</label><label><input type=checkbox id=timeOn checked> เวลา</label><label><input type=checkbox id=scoreOn checked> คะแนน</label><label><input type=checkbox id=helpOn checked> คำชี้แจง</label></div>
+<div class=pair><label>ตัวอักษร<select id=font><option>มาตรฐาน</option><option>ตัวใหญ่</option></select></label><label>แบบอักษร<select id=face><option>Tahoma</option><option>Sarabun</option><option>Arial</option></select></label></div>
+</form><small>พิมพ์หรือเลือกบันทึกเป็น PDF ในหน้าต่างพิมพ์ ปิดหัวและท้ายกระดาษของเบราว์เซอร์</small></section></div>
+<div class=side><section><div class="bar between"><span id=badge class=tag></span><div class=bar><input aria-label="เลขฉบับ" id=edition maxlength=12 style="width:125px"><button onclick="saveSet()" class=primary>บันทึกชุด</button></div></div>
+<div id=pending class=notice></div><div id=sheetTitle style="margin-top:14px"></div>
+<div class="bar tools" id=tabs></div><div class="bar between"><button id=toggle onclick="reveal=!reveal;paint()">แสดงเฉลย</button><button onclick="shuffleSet()">สุ่มใหม่เว้นข้อที่ล็อก</button></div>
+<div id=rows></div>
+<div class="bar tools"><button class=primary onclick="output(false)">พิมพ์ใบงาน</button><button onclick="output(true)">พิมพ์เฉลย</button></div><div id=printInfo class=sub></div>
+</section></div></div>
+<section hidden id=archive><h2>คลังใบงาน</h2><p class=sub>เก็บในเบราว์เซอร์บนเครื่องนี้ ควรส่งออกไฟล์สำรองก่อนล้างข้อมูลหรือเปลี่ยนเครื่อง</p>
+<div class=bar><input id=search type=search placeholder="ค้นหาเลขฉบับหรือหัวข้อ" oninput="listSets()"><button onclick="backup()">ส่งออกคลัง</button><button onclick="$('importer').click()">นำเข้าคลัง</button><input id=importer type=file accept=".json" hidden onchange="restore(this)"></div>
+<div class="bar tools"><button class=primary onclick="batch(false)">พิมพ์ชุดที่เลือก</button><button onclick="batch(true)">พิมพ์เฉลยที่เลือก</button></div><small>ใช้ขนาดกระดาษและแบบอักษรจากหน้าสร้างใบงาน</small><div id=entries></div></section>
+</main><div id=printArea></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), names=['บวก','ลบ','คูณ','หาร','ระคน'],rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),num=d=>rand(10**(d-1),10**d-1),fmt=n=>n.toLocaleString('en-US'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function carries(a,b,sub){
+ let c=0,hits=0,zero=false
+ while(a||b){
+ let x=a%10,y=b%10
+ c=+(sub?x-c<y:x+y+c>=10)
+ hits+=c;if(sub&&c&&x===0)zero=true
+ a=Math.floor(a/10);b=Math.floor(b/10)
+ }
+ return {hits,zero}
+}
+function make(t,j,o){
+ let d=+o.d,k=+o.level,a,b,r,c,sign,answer,text
+ if(t<2){
+ a=num(d);b=num(d)
+ if(!t&&o.third==='1'&&o.carry==='1'){
+   let digits=[0,0,0]
+   for(let pos=0;pos<d;pos++){
+     let min=pos===0?1:0,x=rand(min,9-min*2),y=rand(min,9-x-min)
+     ;[x,y,rand(min,9-x-y)].forEach((v,index)=>digits[index]=digits[index]*10+v)
+   }
+   return {t,j,text:digits.map(fmt).join(' + '),answer:fmt(digits.reduce((a,b)=>a+b))}
+ }
+ if(t&&a<b)[a,b]=[b,a]
+ c=!t&&o.third==='1'?num(d):0
+ let h=carries(a,b,t),mode=+(t?o.borrow:o.carry)
+ if(c){
+   let transfer=0;h.hits=0
+   for(let place=1;place<=a;place*=10){
+     transfer=Math.floor(([a,b,c].reduce((total,n)=>total+Math.floor(n/place)%10,0)+transfer)/10)
+     if(transfer)h.hits++
+   }
+ }
+ if(mode===1&&h.hits||mode===2&&h.hits!==1||mode===3&&h.hits<2||mode===4&&!h.hits||mode===5&&!h.zero)return
 
-  <!-- CONTROL PANEL -->
-  <div class="panel">
-    <h1>เครื่องมือสร้างใบงานคณิตคิดเลขเร็ว ป.3 — รอบ 2</h1>
-    <p>พิมพ์ A4 แนวนอน → ตัดกลางแผ่น → ได้ใบงาน 2 ใบ ประหยัดกระดาษ 50%</p>
-
-    <div class="btn-row">
-      <button class="btn btn-blue"  onclick="window.print()">🖨️ พิมพ์ใบงาน (A4 แนวนอน)</button>
-      <button class="btn btn-green" id="btn-toggle" onclick="toggleAnswers()">👁️ แสดงเฉลย</button>
-      <button class="btn btn-amber" onclick="generateNewQuestions()">🔄 สุ่มโจทย์ใหม่</button>
-    </div>
-
-    <hr>
-
-    <div class="fields">
-      <div>
-        <label>ประเภทโจทย์</label>
-        <select id="select-type" onchange="generateNewQuestions()">
-          <option value="all">คละทุกประเภท (บวก ลบ คูณ หาร ระคน)</option>
-          <option value="add">บวก (หลักหมื่น + หลักหมื่น)</option>
-          <option value="sub">ลบ (หลักหมื่น - หลักหมื่น)</option>
-          <option value="mul">คูณ (2×2 หลัก และ 4×1 หลัก)</option>
-          <option value="div">หาร (2÷1 หลัก และ 3÷1 หลัก ลงตัว)</option>
-          <option value="mixed">ระคน (2 ขั้นตอน มี/ไม่มีวงเล็บ)</option>
-        </select>
-      </div>
-      <div>
-        <label>เลขฉบับ (ซ้าย)</label>
-        <input type="text" id="input-edition-a" value="001"
-          maxlength="10" oninput="updateEditionA()" placeholder="เช่น 001">
-      </div>
-      <div>
-        <label>เลขฉบับ (ขวา)</label>
-        <input type="text" id="input-edition-b" value="001"
-          maxlength="10" oninput="updateEditionB()" placeholder="เช่น 001">
-      </div>
-    </div>
-
-    <div style="margin-top:12px; display:grid; grid-template-columns:2fr 1fr; gap:12px;">
-      <div>
-        <label>หัวข้อใบงาน</label>
-        <input type="text" id="input-title"
-          value="แบบฝึกหัดคณิตคิดเลขเร็ว ชั้นประถมศึกษาปีที่ 3"
-          oninput="updateTitle()">
-      </div>
-      <div>
-        <label>สีตัวเฉลย</label>
-        <select id="select-color" onchange="renderAll()">
-          <option value="ans-red">สีแดง</option>
-          <option value="ans-blue">สีน้ำเงิน</option>
-          <option value="ans-black">สีดำ</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="legend">
-      <b>มาตรฐานโจทย์รอบ 2:</b>
-      บวก = หลักหมื่น + หลักหมื่น (มีการทดทุกข้อ) &nbsp;|&nbsp;
-      ลบ = หลักหมื่น - หลักหมื่น (มีการยืมทุกข้อ) &nbsp;|&nbsp;
-      คูณ = 2×2 หลัก และ 4×1 หลัก คละกัน &nbsp;|&nbsp;
-      หาร = 2÷1 หลัก และ 3÷1 หลัก ลงตัวทุกข้อ &nbsp;|&nbsp; ระคน = 2 ขั้นตอน เช่น (24 × 3) + 150 หรือ 500 - 48 ÷ 6
-    </div>
-  </div>
-
-  <!-- A4 LANDSCAPE PAGE -->
-  <div class="a4-page">
-
-    <div class="cut-line"></div>
-    <div class="cut-icon">✂️</div>
-
-    <!-- ===== HALF A (ซ้าย) ===== -->
-    <div class="half">
-      <div>
-        <div class="half-top-bar">
-          <div class="edition-box">
-            ฉบับที่
-            <input type="text" id="edition-a" value="001"
-              maxlength="10" oninput="syncEditionA(this.value)">
-          </div>
-        </div>
-        <div class="half-title">
-          <h2 id="title-a">แบบฝึกหัดคณิตคิดเลขเร็ว ชั้นประถมศึกษาปีที่ 3</h2>
-          <div class="subtitle">คะแนนเต็ม 10 คะแนน | เวลาทำ 10 นาที</div>
-        </div>
-        <div class="student-row">
-          <div class="student-field"><span>ชื่อ-นามสกุล:</span><div class="dot-line"></div></div>
-          <div class="student-field"><span>ชั้น: ป.3/</span><div class="dot-line"></div></div>
-          <div class="student-field"><span>เลขที่:</span><div class="dot-line"></div></div>
-        </div>
-        <div class="info-row">
-          <div class="instruction"><b>คำชี้แจง:</b><br>ให้นักเรียนหาคำตอบให้ถูกต้องและรวดเร็วที่สุด</div>
-          <div class="score-box">
-            <div class="score-label">คะแนนที่ได้</div>
-            <div class="score-val">...... / 10</div>
-          </div>
-        </div>
-      </div>
-      <div class="q-list" id="grid-a"></div>
-    </div>
-
-    <!-- ===== HALF B (ขวา) ===== -->
-    <div class="half">
-      <div>
-        <div class="half-top-bar">
-          <div class="edition-box">
-            ฉบับที่
-            <input type="text" id="edition-b" value="001"
-              maxlength="10" oninput="syncEditionB(this.value)">
-          </div>
-        </div>
-        <div class="half-title">
-          <h2 id="title-b">แบบฝึกหัดคณิตคิดเลขเร็ว ชั้นประถมศึกษาปีที่ 3</h2>
-          <div class="subtitle">คะแนนเต็ม 10 คะแนน | เวลาทำ 10 นาที</div>
-        </div>
-        <div class="student-row">
-          <div class="student-field"><span>ชื่อ-นามสกุล:</span><div class="dot-line"></div></div>
-          <div class="student-field"><span>ชั้น: ป.3/</span><div class="dot-line"></div></div>
-          <div class="student-field"><span>เลขที่:</span><div class="dot-line"></div></div>
-        </div>
-        <div class="info-row">
-          <div class="instruction"><b>คำชี้แจง:</b><br>ให้นักเรียนหาคำตอบให้ถูกต้องและรวดเร็วที่สุด</div>
-          <div class="score-box">
-            <div class="score-label">คะแนนที่ได้</div>
-            <div class="score-val">...... / 10</div>
-          </div>
-        </div>
-      </div>
-      <div class="q-list" id="grid-b"></div>
-    </div>
-
-  </div><!-- end a4-page -->
-
-  <script src="script.js"></script>
-</body>
-</html>
+ answer=t?a-b:a+b+c
+ if(answer<1||answer>99999)return
+ text=fmt(a)+(t?' − ':' + ')+fmt(b)+(c?' + '+fmt(c):'')
+ }else if(t===2){
+ let m=+o.mul
+ if(!m)m=j%2?4:2
+ a=num(m);b=+o.table||num(+o.md||(!+o.mul&&m===2?2:1))
+ if(b===1)return
+ text=fmt(a)+' × '+fmt(b);answer=a*b
+ }else if(t===3){
+ d=+o.div||2+j%2;b=num(+o.dd);if(b<2)return
+ let rem=o.rem==='1'?rand(1,b-1):0
+ let lo=Math.max(1,Math.ceil((10**(d-1)-rem)/b)),hi=Math.floor((10**d-1-rem)/b)
+ if(hi<lo)return
+ answer=rand(lo,hi);a=b*answer+rem
+ text=fmt(a)+' ÷ '+b
+ return {t,j,text,answer:fmt(answer)+(rem?' เศษ '+rem:'')}
+ }else{
+ let par=o.par==='1'||o.par==='0'&&j%2===0
+ let div=j%4>=2,minus=rand(0,1),lim=[9,19,45,99,99][k]
+ b=rand(2,lim);c=rand(2,9);a=rand(10,[45,100,500,9999,9999][k])
+ sign=minus?' − ':' + '
+ if(par){
+ if(minus&&a<=b)return
+ text='('+fmt(a)+sign+b+') × '+c;answer=(minus?a-b:a+b)*c
+ }else{
+ r=div?b:b*c
+ if(minus&&a<=r)return
+ text=fmt(a)+sign+(div?fmt(b*c)+' ÷ ':b+' × ')+c;answer=minus?a-r:a+r
+ }
+ }
+ return {t,j,text,answer:fmt(answer)}
+}
+function unique(t,j,o,used){
+ for(let z=0;z<6000;z++){
+ let q=make(t,j,o)
+ if(q&&!used.has(q.text)){used.add(q.text);return q}
+ }
+ throw Error('สุ่มโจทย์'+names[t]+'ไม่ซ้ำได้ไม่ครบ ลองเพิ่มจำนวนหลักหรือปรับเงื่อนไข')
+}
+function generate(o){
+ let used=new Set()
+ return Array.from({length:o.mode==='0'?1:2},()=>names.flatMap((_,t)=>Array.from({length:+o['n'+t]},(_,j)=>unique(t,j,o,used))))
+}
+let bank=[],current,active=0,reveal=false,serial=1
+const storeKey='math3.library.v2',draftKey='math3.draft.v2'
+const choices={
+ d:['จำนวนหลัก บวกและลบ','2 หลัก|3 หลัก|4 หลัก|5 หลัก',2],
+ carry:['บวก','คละ|ไม่ทด|ทด 1 ตำแหน่ง|ทดหลายตำแหน่ง|ทดอย่างน้อย 1 ครั้ง'],
+ third:['จำนวนตัวบวก','2 จำนวน|3 จำนวน'],
+ borrow:['ลบ','คละ|ไม่กระจาย|กระจาย 1 ตำแหน่ง|กระจายหลายตำแหน่ง|กระจายอย่างน้อย 1 ครั้ง|ผ่านเลขศูนย์'],
+ mul:['ตัวตั้งคูณ','คละ 2×2 และ 4×1|1 หลัก|2 หลัก|3 หลัก|4 หลัก'],
+ md:['ตัวคูณ','ตามตัวตั้ง|1 หลัก|2 หลัก'],
+ table:['แม่สูตรคูณ (ใช้แทนตัวคูณ)','สุ่ม|ปิด|2|3|4|5|6|7|8|9|10|11|12'],
+ div:['ตัวตั้งหาร','คละ 2 และ 3 หลัก|ปิด|2 หลัก|3 หลัก|4 หลัก'],
+ dd:['ตัวหาร','1 หลัก|2 หลัก',1],
+ rem:['การหาร','ลงตัว|มีเศษ'],
+ par:['โจทย์ระคน','คละวงเล็บ|มีวงเล็บ|ไม่มีวงเล็บ']
+}
+$('opts').innerHTML=Object.entries(choices).map(([id,[label,items,start=0]])=>'<label>'+label+'<select id="'+id+'">'+items.split('|').map((x,i)=>x==='ปิด'?'':'<option value="'+(start+i)+'">'+x+'</option>').join('')+'</select></label>').join('')
+$('counts').innerHTML=names.map((n,i)=>'<label>'+n+'<input required id=n'+i+' type=number min=0 max=30 value=2></label>').join('')
+for(let id of ['level','mode','type','size','font'])Array.from($(id).options).forEach((x,i)=>x.value=i)
+function config(form){return Object.fromEntries(Array.from($(form).querySelectorAll('input,select')).map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]))}
+function fill(form,o){for(let id of Object.keys(config(form)))if(id in o){let x=$(id);if(x.type==='checkbox')x.checked=o[id];else x.value=o[id]}}
+function preset(){
+ let values=[[2,1,0,1,1,1,0,2,1,0,2],[3,0,0,0,2,1,0,2,1,0,0],[4,4,0,4,2,2,0,3,1,0,0],[5,4,0,4,0,0,0,0,1,0,0]][+$('level').value]
+ if(values)Object.keys(choices).forEach((id,j)=>$(id).value=values[j])
+ else $('advanced').open=true
+}
+function divide(){
+ let type=+$('type').value
+ if(type!==6)names.forEach((_,i)=>$('n'+i).value=type===0?+$('count').value/5:type===i+1?$('count').value:0)
+ summary()
+}
+function summary(){
+ let n=names.reduce((v,_,i)=>v+Number($('n'+i).value),0)
+ $('sum').textContent='รวม '+n+' / '+$('count').value+' ข้อ'
+ $('sum').style.color=n==+$('count').value?'#00685b':'#ad3223'
+ $('pending').textContent=current&&JSON.stringify(current.o)!==JSON.stringify(config('config'))?'กด “สร้างชุดใหม่” เพื่อใช้ค่าที่เปลี่ยน ตัวอย่างยังเป็นชุดเดิม':''
+}
+function msg(t=''){$('msg').textContent=t;if(t)window.scrollTo(0,0)}
+function run(fn){try{msg();fn()}catch(e){msg(e.message)}}
+function write(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{msg('บันทึกในเบราว์เซอร์ไม่ได้ โปรดส่งออกคลังเพื่อสำรองข้อมูล');return false}}
+function read(key,alt){try{return JSON.parse(localStorage.getItem(key))||alt}catch{return alt}}
+function newID(){let id;do{id=String(serial++).padStart(3,'0')}while(bank.some(b=>b.id===id)||current?.id===id);return id}
+function snapshot(){current.id=$('edition').value.trim();current.layout=config('layout');write(draftKey,current)}
+function build(){run(()=>{
+ let o=config('config')
+ if(names.reduce((n,_,i)=>n+Number(o['n'+i]),0)!==+o.count)throw Error('ปรับสัดส่วนให้รวมได้ '+o.count+' ข้อก่อน')
+ if(+o.n1&&o.d==='2'&&o.borrow==='3')throw Error('การกระจายหลายตำแหน่งต้องใช้ตัวตั้งอย่างน้อย 3 หลัก')
+ let sets=generate(o)
+ if(current&&current.sets.flat().some(q=>q.lock)&&!confirm('สร้างชุดใหม่และปลดล็อกทุกข้อหรือไม่'))return
+ let id=newID();current={o,sets,id,layout:config('layout')};active=0;reveal=false;$('edition').value=id;paint()
+})}
+function shuffleSet(idx=-1){run(()=>{
+ let old=current.sets[active],used=new Set(current.sets.flat().filter(q=>!old.includes(q)||q.lock||idx>=0).map(q=>q.text))
+ if(old.every(q=>q.lock))return msg('ทุกข้อถูกล็อกอยู่ ปลดล็อกอย่างน้อยหนึ่งข้อก่อนสุ่ม')
+ let next=old.map((q,j)=>q.lock||idx>=0&&idx!==j?q:unique(q.t,q.j,current.o,used))
+ current.sets[active]=next;reveal=false;paint()
+})}
+function label(b,i){return b.o.mode==='2'?['ก่อนเรียน','หลังเรียน'][i]:b.sets.length===2?['ชุด A','ชุด B'][i]:'ชุดเดียว'}
+function paint(){
+ snapshot();summary()
+ let set=current.sets[active],l=current.layout
+ $('badge').textContent=set.length+' ข้อ • '+label(current,active)
+ $('sheetTitle').innerHTML='<h2>'+esc(l.titleOn?l.heading:'ตัวอย่างโจทย์')+'</h2><small>'+names.map((n,i)=>+current.o['n'+i]?n+' '+current.o['n'+i]:'').filter(Boolean).join(' · ')+'</small>'
+ $('tabs').innerHTML=current.sets.length===1?'':current.sets.map((_,i)=>'<button class="'+(i===active?'primary':'')+'" onclick="active='+i+';reveal=false;paint()">'+label(current,i)+'</button>').join('')
+ $('toggle').textContent=reveal?'ซ่อนเฉลย':'แสดงเฉลย'
+ $('rows').innerHTML=set.map((q,i)=>'<div class=item><span class=num>'+(i+1)+'</span><div class=expr>'+esc(q.text)+' = '+(reveal?'<b style="color:'+safeColor(l)+'">'+esc(q.answer)+'</b>':'…')+'</div><button aria-pressed="'+!!q.lock+'" class="'+(q.lock?'gold':'')+'" onclick="lockQ('+i+')">'+(q.lock?'ปลดล็อก':'ล็อก')+'</button><button '+(q.lock?'disabled':'')+' onclick="shuffleSet('+i+')">สุ่มข้อ</button></div>').join('')
+ $('printInfo').textContent=(l.size==='0'?(current.sets.length===1?'ซ้ายและขวาเหมือนกัน':'ซ้าย '+label(current,0)+' • ขวา '+label(current,1)):'พิมพ์แยกชุดบน A4')+' · '+pageList(current,l,false).length+' แผ่น • ปุ่มพิมพ์ใบงานซ่อนเฉลยเสมอ'
+ prepare([current],false)
+}
+function lockQ(i){let q=current.sets[active][i];q.lock=!q.lock;paint()}
+function saveSet(){
+ snapshot()
+ if(!current.id)return msg('กรุณากรอกเลขฉบับ')
+ let at=bank.findIndex(b=>b.id===current.id)
+ if(at!==-1&&!confirm('แทนที่ฉบับ '+current.id+' ในคลังหรือไม่'))return
+ current.date=new Date().toLocaleDateString('th-TH')
+ if(at!==-1)bank.splice(at,1)
+ bank.unshift(JSON.parse(JSON.stringify(current)))
+ if(write(storeKey,bank))msg('บันทึกฉบับ '+current.id+' พร้อมเฉลยแล้ว')
+ $('total').textContent=bank.length
+}
+function view(archive){
+ msg();$('editor').hidden=archive;$('editor').style.display=archive?'none':'';$('archive').hidden=!archive
+ if(archive)listSets();window.scrollTo(0,0)
+}
+function listSets(){
+ $('entries').innerHTML=bank.map((b,i)=>(b.id+' '+b.layout.heading).includes($('search').value.trim())?'<div class="entry bar between"><label><input type=checkbox value="'+i+'"> <b>'+esc(b.id)+' • '+esc(b.layout.heading)+'</b><br><small>'+esc(b.date)+' · '+b.sets[0].length+' ข้อ × '+b.sets.length+' ชุด</small></label><button onclick="openSet('+i+')">เปิดชุดนี้</button></div>':'').join('')||'ยังไม่มีชุดที่ตรงกัน'
+}
+function openSet(i){
+ current=JSON.parse(JSON.stringify(bank[i]));fill('layout',current.layout);fill('config',current.o);$('edition').value=current.id;active=0;reveal=false;view(false);paint()
+}
+function backup(){
+ if(!bank.length)return msg('กรุณาบันทึกอย่างน้อยหนึ่งชุด')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bank)],{type:'application/json'}));a.download='Math-Think-Fast.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+async function restore(input){
+ try{
+ let data=JSON.parse(await input.files[0].text())
+ if(!Array.isArray(data)||!data.every(b=>typeof b?.id==='string'&&b.layout&&b.o&&Array.isArray(b.sets)&&[1,2].includes(b.sets.length)&&b.sets.every(s=>Array.isArray(s)&&[10,15,20,30].includes(s.length)&&s.every(q=>typeof q?.text==='string'&&typeof q.answer==='string'&&Number.isInteger(q.t)&&Number.isInteger(q.j)))))throw Error()
+ let n=0;for(let b of data)if(!bank.some(v=>v.id===b.id)){bank.push(b);n++}
+ if(write(storeKey,bank))msg('นำเข้า '+n+' ฉบับ ข้ามเลขซ้ำ '+(data.length-n)+' ฉบับ')
+ $('total').textContent=bank.length;listSets()
+ }catch{msg('นำเข้าไม่ได้ โปรดเลือกไฟล์ JSON ที่ส่งออกจากคลังนี้')}finally{input.value=''}
+}
+function safeColor(l){return ['#b32630','#154fba','#111111'].includes(l.color)?l.color:'#111111'}
+function pageList(b,l,key){
+ let pages=[],n=b.sets[0].length,single=l.size==='1',big=l.font==='1'
+ let cap=single?(big?15:20):(big?10:15),parts=Math.ceil(n/cap),len=Math.ceil(n/parts)
+ function panel(i,p){
+ let start=len*p,rows=b.sets[i].slice(start,start+len),v=b.layout
+ let face=['Tahoma','Arial','Sarabun'].includes(l.face)?l.face:'Tahoma'
+ return '<div class=half style="font-family:'+face+',sans-serif"><div class=meta><b>'+(key?'เฉลย • ':'')+'ฉบับ '+esc(b.id)+' · '+label(b,i)+'</b><span>'+(v.timeOn?'เวลา '+esc(v.mins)+' นาที　':'')+(v.scoreOn?'คะแนน … / '+n:'')+'</span><span>หน้า '+(p+1)+' / '+parts+'</span></div>'+(v.titleOn?'<h2>'+esc(v.heading)+'</h2>':'')+(key?'':'<div class=student>ชื่อ-นามสกุล<i></i>ชั้น<i></i>เลขที่<i></i></div>')+(v.helpOn?'<small>หาคำตอบให้ถูกต้อง'+(b.o.rem==='1'?' ถ้าหารไม่ลงตัวให้ระบุเศษด้วย':'')+'</small>':'')+'<div class=questions>'+rows.map((q,j)=>'<div class=q style="font-size:'+(single?(big?19:16):(big?15:13))+'pt"><b>'+(start+j+1)+'.</b>'+esc(q.text)+' = <span style="color:'+safeColor(v)+'">'+(key?esc(q.answer):'&nbsp;')+'</span></div>').join('')+'</div></div>'
+ }
+ if(single)b.sets.forEach((_,i)=>{for(let p=0;p<parts;p++)pages.push('<div class="paper single">'+panel(i,p)+'</div>')})
+ else for(let p=0;p<parts;p++)pages.push('<div class=paper>'+panel(0,p)+panel(b.sets.length-1,p)+'</div>')
+ return pages
+}
+function prepare(items,key){
+ let l=config('layout')
+ $('paperSize').textContent='@page{size:A4 '+(l.size==='1'?'portrait':'landscape')+';margin:0}'
+ $('printArea').innerHTML=items.flatMap(b=>pageList(b,l,key)).join('')
+}
+function printSets(items,key){
+ if(!items.length)return msg('เลือกชุดที่ต้องการพิมพ์ก่อน')
+ prepare(items,key);document.title=(key?'เฉลย':'ใบงาน')+'-'+items[0].id;window.print()
+}
+function output(key){snapshot();if(!current.id)return msg('ใส่เลขฉบับก่อนพิมพ์');if(!$('layout').reportValidity())return;printSets([current],key)}
+function batch(key){printSets(Array.from($('entries').querySelectorAll('input:checked'),x=>bank[+x.value]),key)}
+window.addEventListener('afterprint',()=>{prepare([current],false);document.title='คณิตคิดเร็ว • ห้องสร้างใบงาน ป.3'})
+$('counts').oninput=()=>{$('type').value=6;summary()}
+$('opts').onchange=()=>{$('level').value=4}
+$('config').onchange=summary
+$('layout').oninput=()=>paint()
+$('edition').oninput=()=>{snapshot();prepare([current],false)}
+bank=read(storeKey,[]);$('total').textContent=bank.length;current=read(draftKey,null)
+if(current){fill('config',current.o);fill('layout',current.layout);$('edition').value=current.id;paint()}else{preset();divide();build()}
+</script></body></html>
