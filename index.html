@@ -7,9 +7,15 @@
 </style><style id="paperSize"></style></head>
 <body><header><div class="bar between"><div class=bar><span class=logo>+×</span><div><div class=headnote>เครื่องมือครู • คณิตศาสตร์ ป.3</div><h1>คณิตคิดเร็ว</h1></div></div><div class=bar><button class=gold onclick="view(false)">สร้างใบงาน</button><button class=primary onclick="view(true)">คลังใบงาน <span id=total></span></button></div></div></header>
 <main><div role=status id=msg class=notice></div>
+<section class="bar between" style="padding:12px 16px">
+<div class=bar role=group aria-label="เลือกห้องเรียน"><b>ห้องเรียน</b>
+<button id="room1" onclick="switchRoom(1)">ป.3/1</button>
+<button id="room2" onclick="switchRoom(2)">ป.3/2</button>
+<button id="room0" onclick="switchRoom(0)">ชุดเดิม</button></div>
+<small id=roomNote aria-live=polite></small></section>
 <div id=editor class=grid><div class=side><section><h2>ตั้งค่าโจทย์</h2>
 <form id=config onsubmit="event.preventDefault();build()">
-<label>ระดับความยาก<select id=level onchange="preset()"><option>พื้นฐาน</option><option>ง่าย</option><option>ปานกลาง</option><option selected>ยาก • ป.3 รอบ 2</option><option>กำหนดเอง</option></select></label>
+<label>ระดับความยาก<select id=level onchange="preset()"><option>ขั้น 1 • บวกลบ 2 หลัก</option><option>ขั้น 2 • บวกลบ 3 หลัก</option><option>ขั้น 3 • บวกลบ 4 หลัก</option><option selected>ขั้น 4 • ป.3 รอบ 2</option><option>กำหนดเอง</option></select></label>
 <div class=pair><label>จำนวนข้อ<select id=count onchange="divide()"><option>10</option><option>15</option><option>20</option><option>30</option></select></label><label>ประเภท<select id=type onchange="divide()"><option>คละเท่ากัน</option><option>บวก</option><option>ลบ</option><option>คูณ</option><option>หาร</option><option>ระคน</option><option>จัดสัดส่วนเอง</option></select></label></div>
 <div id=counts class=counts></div><div class=sub id=sum></div>
 <details id=advanced><summary>กำหนดทักษะรายประเภท</summary><div id=opts></div></details>
@@ -31,7 +37,7 @@
 <div id=rows></div>
 <div class="bar tools"><button class=primary onclick="output(false)">พิมพ์ใบงาน</button><button onclick="output(true)">พิมพ์เฉลย</button></div><div id=printInfo class=sub></div>
 </section></div></div>
-<section hidden id=archive><h2>คลังใบงาน</h2><p class=sub>เก็บในเบราว์เซอร์บนเครื่องนี้ ควรส่งออกไฟล์สำรองก่อนล้างข้อมูลหรือเปลี่ยนเครื่อง</p>
+<section hidden id=archive><h2 id=archiveHeading>คลังใบงาน</h2><p class=sub>เก็บในเบราว์เซอร์บนเครื่องนี้ ควรส่งออกไฟล์สำรองก่อนล้างข้อมูลหรือเปลี่ยนเครื่อง</p>
 <div class=bar><input id=search type=search placeholder="ค้นหาเลขฉบับหรือหัวข้อ" oninput="listSets()"><button onclick="backup()">ส่งออกคลัง</button><button onclick="$('importer').click()">นำเข้าคลัง</button><input id=importer type=file accept=".json" hidden onchange="restore(this)"></div>
 <div class="bar tools"><button class=primary onclick="batch(false)">พิมพ์ชุดที่เลือก</button><button onclick="batch(true)">พิมพ์เฉลยที่เลือก</button></div><small>ใช้ขนาดกระดาษและแบบอักษรจากหน้าสร้างใบงาน</small><div id=entries></div></section>
 </main><div id=printArea></div>
@@ -49,7 +55,7 @@ function carries(a,b,sub){
  return {hits,zero}
 }
 function make(t,j,o){
- let d=+o.d,k=+o.level,a,b,r,c,sign,answer,text
+ let d=+o.d,k=+o.level===4?Math.max(0,+o.d-2):+o.level,a,b,r,c,sign,answer,text
  if(t<2){
  a=num(d);b=num(d)
  if(!t&&o.third==='1'&&o.carry==='1'){
@@ -117,7 +123,10 @@ function generate(o){
  return Array.from({length:o.mode==='0'?1:2},()=>names.flatMap((_,t)=>Array.from({length:+o['n'+t]},(_,j)=>unique(t,j,o,used))))
 }
 let bank=[],current,active=0,reveal=false,serial=1
-const storeKey='math3.library.v2',draftKey='math3.draft.v2'
+let room=-1,storeKey,draftKey
+const roomName=()=>room?'ป.3/'+room:'ชุดเดิม'
+const suffix=()=>room?'.room'+room:''
+
 const choices={
  d:['จำนวนหลัก บวกและลบ','2 หลัก|3 หลัก|4 หลัก|5 หลัก',2],
  carry:['บวก','คละ|ไม่ทด|ทด 1 ตำแหน่ง|ทดหลายตำแหน่ง|ทดอย่างน้อย 1 ครั้ง'],
@@ -157,7 +166,7 @@ function run(fn){try{msg();fn()}catch(e){msg(e.message)}}
 function write(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{msg('บันทึกในเบราว์เซอร์ไม่ได้ โปรดส่งออกคลังเพื่อสำรองข้อมูล');return false}}
 function read(key,alt){try{return JSON.parse(localStorage.getItem(key))||alt}catch{return alt}}
 function newID(){let id;do{id=String(serial++).padStart(3,'0')}while(bank.some(b=>b.id===id)||current?.id===id);return id}
-function snapshot(){current.id=$('edition').value.trim();current.layout=config('layout');write(draftKey,current)}
+function snapshot(){current.room=room;current.id=$('edition').value.trim();current.layout=config('layout');write(draftKey,current)}
 function build(){run(()=>{
  let o=config('config')
  if(names.reduce((n,_,i)=>n+Number(o['n'+i]),0)!==+o.count)throw Error('ปรับสัดส่วนให้รวมได้ '+o.count+' ข้อก่อน')
@@ -176,7 +185,7 @@ function label(b,i){return b.o.mode==='2'?['ก่อนเรียน','หล
 function paint(){
  snapshot();summary()
  let set=current.sets[active],l=current.layout
- $('badge').textContent=set.length+' ข้อ • '+label(current,active)
+ $('badge').textContent=roomName()+' · '+set.length+' ข้อ • '+label(current,active)
  $('sheetTitle').innerHTML='<h2>'+esc(l.titleOn?l.heading:'ตัวอย่างโจทย์')+'</h2><small>'+names.map((n,i)=>+current.o['n'+i]?n+' '+current.o['n'+i]:'').filter(Boolean).join(' · ')+'</small>'
  $('tabs').innerHTML=current.sets.length===1?'':current.sets.map((_,i)=>'<button class="'+(i===active?'primary':'')+'" onclick="active='+i+';reveal=false;paint()">'+label(current,i)+'</button>').join('')
  $('toggle').textContent=reveal?'ซ่อนเฉลย':'แสดงเฉลย'
@@ -208,12 +217,14 @@ function openSet(i){
 }
 function backup(){
  if(!bank.length)return msg('กรุณาบันทึกอย่างน้อยหนึ่งชุด')
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bank)],{type:'application/json'}));a.download='Math-Think-Fast.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bank)],{type:'application/json'}));a.download='Math-Think-Fast'+suffix()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 async function restore(input){
  try{
  let data=JSON.parse(await input.files[0].text())
  if(!Array.isArray(data)||!data.every(b=>typeof b?.id==='string'&&b.layout&&b.o&&Array.isArray(b.sets)&&[1,2].includes(b.sets.length)&&b.sets.every(s=>Array.isArray(s)&&[10,15,20,30].includes(s.length)&&s.every(q=>typeof q?.text==='string'&&typeof q.answer==='string'&&Number.isInteger(q.t)&&Number.isInteger(q.j)))))throw Error()
+ if(data.some(b=>(b.room??0)!==room)&&!confirm('ไฟล์นี้มาจากอีกห้อง ต้องการคัดลอกเข้า '+roomName()+' หรือไม่'))return
+ data.forEach(b=>b.room=room)
  let n=0;for(let b of data)if(!bank.some(v=>v.id===b.id)){bank.push(b);n++}
  if(write(storeKey,bank))msg('นำเข้า '+n+' ฉบับ ข้ามเลขซ้ำ '+(data.length-n)+' ฉบับ')
  $('total').textContent=bank.length;listSets()
@@ -226,7 +237,7 @@ function pageList(b,l,key){
  function panel(i,p){
  let start=len*p,rows=b.sets[i].slice(start,start+len),v=b.layout
  let face=['Tahoma','Arial','Sarabun'].includes(l.face)?l.face:'Tahoma'
- return '<div class=half style="font-family:'+face+',sans-serif"><div class=meta><b>'+(key?'เฉลย • ':'')+'ฉบับ '+esc(b.id)+' · '+label(b,i)+'</b><span>'+(v.timeOn?'เวลา '+esc(v.mins)+' นาที　':'')+(v.scoreOn?'คะแนน … / '+n:'')+'</span><span>หน้า '+(p+1)+' / '+parts+'</span></div>'+(v.titleOn?'<h2>'+esc(v.heading)+'</h2>':'')+(key?'':'<div class=student>ชื่อ-นามสกุล<i></i>ชั้น<i></i>เลขที่<i></i></div>')+(v.helpOn?'<small>หาคำตอบให้ถูกต้อง'+(b.o.rem==='1'?' ถ้าหารไม่ลงตัวให้ระบุเศษด้วย':'')+'</small>':'')+'<div class=questions>'+rows.map((q,j)=>'<div class=q style="font-size:'+(single?(big?19:16):(big?15:13))+'pt"><b>'+(start+j+1)+'.</b>'+esc(q.text)+' = <span style="color:'+safeColor(v)+'">'+(key?esc(q.answer):'&nbsp;')+'</span></div>').join('')+'</div></div>'
+ return '<div class=half style="font-family:'+face+',sans-serif"><div class=meta><b>'+(key?'เฉลย • ':'')+(room?roomName()+' · ':'')+'ฉบับ '+esc(b.id)+' · '+label(b,i)+'</b><span>'+(v.timeOn?'เวลา '+esc(v.mins)+' นาที　':'')+(v.scoreOn?'คะแนน … / '+n:'')+'</span><span>หน้า '+(p+1)+' / '+parts+'</span></div>'+(v.titleOn?'<h2>'+esc(v.heading)+'</h2>':'')+(key?'':'<div class=student>ชื่อ-นามสกุล<i></i>ชั้น '+(room?roomName():'<i></i>')+' เลขที่<i></i></div>')+(v.helpOn?'<small>หาคำตอบให้ถูกต้อง'+(b.o.rem==='1'?' ถ้าหารไม่ลงตัวให้ระบุเศษด้วย':'')+'</small>':'')+'<div class=questions>'+rows.map((q,j)=>'<div class=q style="font-size:'+(single?(big?19:16):(big?15:13))+'pt"><b>'+(start+j+1)+'.</b>'+esc(q.text)+' = <span style="color:'+safeColor(v)+'">'+(key?esc(q.answer):'&nbsp;')+'</span></div>').join('')+'</div></div>'
  }
  if(single)b.sets.forEach((_,i)=>{for(let p=0;p<parts;p++)pages.push('<div class="paper single">'+panel(i,p)+'</div>')})
  else for(let p=0;p<parts;p++)pages.push('<div class=paper>'+panel(0,p)+panel(b.sets.length-1,p)+'</div>')
@@ -239,7 +250,7 @@ function prepare(items,key){
 }
 function printSets(items,key){
  if(!items.length)return msg('เลือกชุดที่ต้องการพิมพ์ก่อน')
- prepare(items,key);document.title=(key?'เฉลย':'ใบงาน')+'-'+items[0].id;window.print()
+ prepare(items,key);document.title=(key?'เฉลย':'ใบงาน')+(room?'-P3-'+room:'')+'-'+items[0].id;window.print()
 }
 function output(key){snapshot();if(!current.id)return msg('ใส่เลขฉบับก่อนพิมพ์');if(!$('layout').reportValidity())return;printSets([current],key)}
 function batch(key){printSets(Array.from($('entries').querySelectorAll('input:checked'),x=>bank[+x.value]),key)}
@@ -249,6 +260,32 @@ $('opts').onchange=()=>{$('level').value=4}
 $('config').onchange=summary
 $('layout').oninput=()=>paint()
 $('edition').oninput=()=>{snapshot();prepare([current],false)}
-bank=read(storeKey,[]);$('total').textContent=bank.length;current=read(draftKey,null)
+const initialLayout=config('layout')
+function switchRoom(next){
+ if(next===room)return
+ let archive=!$('archive').hidden
+ if(current)snapshot()
+ room=next;serial=1;active=0;reveal=false;msg()
+ storeKey='math3.library.v2'+suffix()
+ draftKey='math3.draft.v2'+suffix()
+ write('math3.lastRoom',room)
+ for(let j of [0,1,2]){
+  let el=$('room'+j)
+  el.className=j===room?'primary':''
+  el.setAttribute('aria-pressed',String(j===room))
+ }
+ $('roomNote').textContent=room?'โจทย์และคลังแยกตามห้อง • ปรับระดับได้ทุกห้อง':'ใบงานก่อนแยกห้องและชุดที่ไม่ระบุห้อง'
+ $('archiveHeading').textContent='คลังใบงาน · '+roomName()
+ $('search').value=''
+ $('advanced').open=false
+ bank=read(storeKey,[]);$('total').textContent=bank.length;current=read(draftKey,null)
+ fill('layout',initialLayout)
+ $('level').value=room===2?'1':'3'
+ $('count').value='10';$('mode').value='0';$('type').value='0'
+
 if(current){fill('config',current.o);fill('layout',current.layout);$('edition').value=current.id;paint()}else{preset();divide();build()}
+ if(archive)listSets()
+}
+const lastRoom=read('math3.lastRoom',1)
+switchRoom([0,1,2].includes(lastRoom)?lastRoom:1)
 </script></body></html>
